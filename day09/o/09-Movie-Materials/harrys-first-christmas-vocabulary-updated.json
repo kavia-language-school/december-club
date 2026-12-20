@@ -1,0 +1,312 @@
+{
+  "language": "en",
+  "translationLanguage": "uk",
+  "entries": {
+    "happy": {
+      "uk": "щасливий; радісний"
+    },
+    "christmas": {
+      "uk": "Різдво"
+    },
+    "harry": {
+      "uk": "Гаррі"
+    },
+    "ron": {
+      "uk": "Рон"
+    },
+    "what": {
+      "uk": "що; який"
+    },
+    "are": {
+      "uk": "допоміжне дієслово"
+    },
+    "you": {
+      "uk": "ти; тобі"
+    },
+    "wearing": {
+      "uk": "носиш; маєш на собі"
+    },
+    "oh": {
+      "uk": "о; ой"
+    },
+    "mum": {
+      "uk": "мама"
+    },
+    "made": {
+      "uk": "зробила; виготовила"
+    },
+    "it": {
+      "uk": "це; його"
+    },
+    "looks": {
+      "uk": "виглядає"
+    },
+    "like": {
+      "uk": "як; схоже"
+    },
+    "you've": {
+      "uk": "you have — ти маєш"
+    },
+    "got": {
+      "uk": "маєш; отримав"
+    },
+    "one": {
+      "uk": "один; такий самий предмет"
+    },
+    "too": {
+      "uk": "також"
+    },
+    "i've": {
+      "uk": "I have — я маю"
+    },
+    "presents": {
+      "uk": "подарунки"
+    },
+    "yeah": {
+      "uk": "так"
+    },
+    "there": {
+      "uk": "там"
+    },
+    "they": {
+      "uk": "вони"
+    },
+    "your": {
+      "uk": "твій"
+    },
+    "father": {
+      "uk": "батько"
+    },
+    "left": {
+      "uk": "залишив"
+    },
+    "this": {
+      "uk": "це"
+    },
+    "in": {
+      "uk": "у; в"
+    },
+    "my": {
+      "uk": "мій"
+    },
+    "possession": {
+      "uk": "володіння"
+    },
+    "before": {
+      "uk": "до того як"
+    },
+    "he": {
+      "uk": "він"
+    },
+    "died": {
+      "uk": "помер"
+    },
+    "is": {
+      "uk": "є"
+    },
+    "time": {
+      "uk": "час"
+    },
+    "was": {
+      "uk": "був; допоміжне дієслово минулого часу"
+    },
+    "returned": {
+      "uk": "повернуто",
+      "priority": true,
+      "lemma": "return"
+    },
+    "to": {
+      "uk": "до; кому"
+    },
+    "use": {
+      "uk": "використовуй"
+    },
+    "well": {
+      "uk": "добре; ну"
+    },
+    "some": {
+      "uk": "якийсь"
+    },
+    "kind": {
+      "uk": "вид; різновид"
+    },
+    "of": {
+      "uk": "прийменник належності"
+    },
+    "cloak": {
+      "uk": "мантія; плащ",
+      "priority": true
+    },
+    "let's": {
+      "uk": "давай"
+    },
+    "see": {
+      "uk": "подивитися"
+    },
+    "then": {
+      "uk": "тоді"
+    },
+    "put": {
+      "uk": "поклади; одягни (у виразі put on)"
+    },
+    "on": {
+      "uk": "на; частка у put on"
+    },
+    "whoa": {
+      "uk": "ого!"
+    },
+    "body's": {
+      "uk": "body has — тіло (у виразі body's gone)"
+    },
+    "gone": {
+      "uk": "зникло"
+    },
+    "i": {
+      "uk": "я"
+    },
+    "know": {
+      "uk": "знаю"
+    },
+    "that": {
+      "uk": "це; той"
+    },
+    "that's": {
+      "uk": "that is — це"
+    },
+    "an": {
+      "uk": "неозначений артикль"
+    },
+    "invisibility": {
+      "uk": "невидимість"
+    },
+    "i'm": {
+      "uk": "I am — я є"
+    },
+    "invisible": {
+      "uk": "невидимий",
+      "priority": true
+    },
+    "it's": {
+      "uk": "it is — це є"
+    },
+    "really": {
+      "uk": "справді; дуже"
+    },
+    "rare": {
+      "uk": "рідкісний",
+      "priority": true
+    },
+    "wonder": {
+      "uk": "цікаво; замислюватися"
+    },
+    "who": {
+      "uk": "хто"
+    },
+    "gave": {
+      "uk": "дав; подарував"
+    },
+    "no": {
+      "uk": "немає; жодного"
+    },
+    "name": {
+      "uk": "ім'я"
+    },
+    "just": {
+      "uk": "просто; лише"
+    },
+    "said": {
+      "uk": "було сказано; сказав"
+    },
+    "happy christmas": {
+      "uk": "щасливого Різдва"
+    },
+    "what are you wearing": {
+      "uk": "що це на тобі?"
+    },
+    "looks like": {
+      "uk": "схоже, що"
+    },
+    "you've got": {
+      "uk": "у тебе є"
+    },
+    "i've got": {
+      "uk": "у мене є"
+    },
+    "one too": {
+      "uk": "такий самий теж"
+    },
+    "there they are": {
+      "uk": "ось вони"
+    },
+    "in my possession": {
+      "uk": "у мене на зберіганні",
+      "priority": true
+    },
+    "before he died": {
+      "uk": "перед тим, як він помер"
+    },
+    "it is time": {
+      "uk": "настав час"
+    },
+    "was returned to you": {
+      "uk": "було повернуто тобі"
+    },
+    "use it well": {
+      "uk": "користуйся цим з розумом",
+      "priority": true
+    },
+    "some kind of": {
+      "uk": "якийсь різновид; щось на кшталт",
+      "priority": true
+    },
+    "let's see": {
+      "uk": "давай подивимося"
+    },
+    "put it on": {
+      "uk": "одягни це",
+      "priority": true
+    },
+    "my body's gone": {
+      "uk": "моє тіло зникло"
+    },
+    "invisibility cloak": {
+      "uk": "мантія-невидимка",
+      "priority": true
+    },
+    "i wonder": {
+      "uk": "мені цікаво; цікаво, чи…",
+      "priority": true
+    },
+    "gave it to you": {
+      "uk": "подарував це тобі"
+    },
+    "there was no name": {
+      "uk": "імені не було"
+    },
+    "it just said": {
+      "uk": "там лише було написано"
+    },
+    "disappear": {
+      "uk": "зникати",
+      "priority": true,
+      "thematic": true
+    },
+    "return": {
+      "uk": "повертати",
+      "priority": true
+    }
+  },
+  "priorityVocabulary": [
+    "cloak",
+    "invisible",
+    "rare",
+    "put it on",
+    "disappear",
+    "in my possession",
+    "some kind of",
+    "return",
+    "i wonder",
+    "use it well",
+    "invisibility cloak"
+  ]
+}

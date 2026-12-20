@@ -1,0 +1,14 @@
+# Apache: types and caching for The December Club
+AddType video/mp4 .mp4
+AddType audio/mpeg .mp3
+AddType image/webp .webp
+AddType text/vtt .vtt
+AddType font/woff2 .woff2
+<IfModule mod_headers.c>
+  <FilesMatch "\.(mp4|mp3|webp|jpe?g|png|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
