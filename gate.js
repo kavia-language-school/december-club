@@ -1,6 +1,6 @@
 "use strict";
 (() => {
- const $=id=>document.getElementById(id), body=document.body, welcome=document.querySelector('[data-screen="welcome"]'), access=document.querySelector('[data-screen="access"]');
+ const $=id=>document.getElementById(id), body=document.body, welcome=document.querySelector('section[data-screen="welcome"]'), access=document.querySelector('[data-screen="access"]');
  const video=$("bgVideo"), canvas=$("fx"), ctx=canvas.getContext("2d"), frame=$("roomFrame");
  let calm=matchMedia("(prefers-reduced-motion: reduce)").matches, personal="";
  try{ const m=/(?:^#|&)access=([^&]*)/.exec(location.hash);if(m){personal=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname+location.search)}}catch{}
