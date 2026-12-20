@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#142D23">
+<meta name="description" content="The December Club · Christmas at the Manor — a Christmas advent experience by KAVIA LANGUAGE SCHOOL.">
+<title>The December Club · Christmas at the Manor</title>
+
+<link rel="preload" as="image" href="christmas-desktop.jpeg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/playfair-display-latin-400-normal.woff2" crossorigin>
+
+<meta name="robots" content="noindex,nofollow"><style>/* ==========================================================================
+   FONTS — self-hosted (work offline). If the /fonts folder is missing,
+   locally installed copies are tried first, then classic system serifs.
+   ========================================================================== */
+@font-face{font-family:"Cinzel";font-weight:400;font-style:normal;font-display:swap;src:local("Cinzel"),local("Cinzel-Regular"),url("fonts/cinzel-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:600;font-style:normal;font-display:swap;src:local("Cinzel SemiBold"),local("Cinzel-SemiBold"),url("fonts/cinzel-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:swap;src:local("Playfair Display"),local("PlayfairDisplay-Regular"),url("fonts/playfair-display-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:swap;src:local("Playfair Display Italic"),local("PlayfairDisplay-Italic"),url("fonts/playfair-display-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:swap;src:local("Playfair Display Medium"),url("fonts/playfair-display-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:500;font-style:italic;font-display:swap;src:local("Playfair Display Medium Italic"),url("fonts/playfair-display-latin-500-italic.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:normal;font-display:swap;src:local("Cormorant Garamond"),local("CormorantGaramond-Regular"),url("fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;font-display:swap;src:local("Cormorant Garamond Italic"),local("CormorantGaramond-Italic"),url("fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:local("Cormorant Garamond Medium"),url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:local("Cormorant Garamond Medium Italic"),url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2")}
+
+/* ==========================================================================
+   TOKENS
+   ========================================================================== */
+:root{
+  --forest:#142D23; --burgundy:#651F30; --gold:#C6A36B; --ivory:#F1E4CC;
+  --mahogany:#302019; --champagne:#E6D1A2;
+  --gold-rgb:198,163,107; --ivory-rgb:241,228,204; --champ-rgb:230,209,162;
+
+  --f-caps:"Cinzel","Trajan Pro","Optima","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --f-display:"Playfair Display","Didot","Bodoni 72","Bodoni MT","Times New Roman",Georgia,serif;
+  --f-text:"Cormorant Garamond","Garamond","EB Garamond","Baskerville","Palatino Linotype",Georgia,serif;
+
+  --safe-t:env(safe-area-inset-top,0px); --safe-r:env(safe-area-inset-right,0px);
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-l:env(safe-area-inset-left,0px);
+
+  --app-h:100vh;                 /* JS fallback for old browsers */
+  --vinyl:100px;
+  --bg-pos:50% 50%;              /* tweak to frame fireplace / tree */
+  
+  --ease-cine:cubic-bezier(.22,.61,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+}
+@supports (height:100dvh){:root{--app-h:100dvh}}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0806;overflow:hidden;overscroll-behavior:none}
+body{
+  color:var(--ivory);font-family:var(--f-text);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--champagne);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ==========================================================================
+   STAGE + BACKGROUND (persists across all screens)
+   ========================================================================== */
+.stage{position:fixed;inset:0;height:var(--app-h);width:100%;overflow:hidden;isolation:isolate}
+
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0b0806}
+.bg__poster,.bg__video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:var(--bg-pos);display:block;
+}
+.bg__video{opacity:0;transition:opacity 1.2s var(--ease-soft)}
+/* every screen except Welcome has its own opaque scene: the room underneath (grain blend, photo) is not painted at all there */
+body[data-screen]:not([data-screen="welcome"]) .bg{visibility:hidden}
+body[data-screen]:not([data-screen="welcome"]) .bg__grain{animation-play-state:paused}
+.bg.is-video-ready .bg__video{opacity:1}
+.bg.is-video-failed .bg__video{display:none}
+/* hide any native play glyph (iOS Low Power Mode etc.) */
+.bg__video::-webkit-media-controls,
+.bg__video::-webkit-media-controls-start-playback-button,
+.bg__video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
+
+/* Gentle legibility: a soft vignette + a light central pool. No blur. */
+.bg__grade{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 52% 44% at 50% 50%, rgba(12,9,7,.42) 0%, rgba(12,9,7,.18) 55%, rgba(12,9,7,0) 100%),
+    radial-gradient(ellipse 120% 95% at 50% 45%, rgba(0,0,0,0) 58%, rgba(8,6,5,.55) 100%),
+    linear-gradient(180deg, rgba(8,6,5,.28) 0%, rgba(8,6,5,0) 22%, rgba(8,6,5,0) 72%, rgba(8,6,5,.45) 100%);
+}
+/* faint film grain for a cinematic finish */
+.bg__grain{
+  position:absolute;inset:-8%;pointer-events:none;opacity:.06;mix-blend-mode:overlay;   /* the ±3 % drift needs only an 8 % margin: 1.3× instead of 4× the screen to blend over the video */
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(4) infinite;
+}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+/* "room appears from darkness" */
+.bg__dark{position:absolute;inset:0;background:#050403;pointer-events:none;opacity:1}
+.is-intro .bg__dark{animation:fromDark 1.5s var(--ease-cine) forwards}
+.is-ready .bg__dark{opacity:0}
+@keyframes fromDark{to{opacity:0}}
+
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* ==========================================================================
+   SCREENS (router-driven)
+   ========================================================================== */
+.screens{position:absolute;inset:0;z-index:3}
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--safe-t) + clamp(64px,10vh,110px)) calc(var(--safe-r) + 22px) calc(var(--safe-b) + clamp(56px,9vh,96px)) calc(var(--safe-l) + 22px);
+  text-align:center;visibility:hidden;opacity:0;
+}
+.screen.is-active{visibility:visible;opacity:1}
+/* screens that are not shown keep their layout but their decorative loops sleep (they resume where they stopped) */
+.screen[hidden],.screen[hidden] *,.screen[hidden] *::before,.screen[hidden] *::after{animation-play-state:paused!important}
+
+/* ---------- Welcome typography ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;max-width:min(980px,100%)}
+
+.eyebrow{
+  margin:0 0 clamp(14px,2.4vh,26px);
+  font-family:var(--f-caps);font-weight:400;
+  font-size:clamp(.66rem,1.05vw + .38rem,.95rem);
+  letter-spacing:.42em;padding-left:.42em; /* optical centring of tracked caps */
+  color:var(--champagne);text-shadow:0 1px 14px rgba(0,0,0,.65);
+  display:flex;align-items:center;gap:.9em;
+}
+.eyebrow::before,.eyebrow::after{
+  content:"";width:clamp(18px,4vw,54px);height:1px;flex:none;
+  background:linear-gradient(90deg,rgba(var(--gold-rgb),0),rgba(var(--gold-rgb),.9));
+}
+.eyebrow::after{transform:scaleX(-1)}
+
+.title{
+  margin:0;font-family:var(--f-display);font-weight:400;
+  font-size:clamp(2.55rem,8.2vw,7.4rem);line-height:.98;letter-spacing:-.005em;
+  color:var(--ivory);
+  background:linear-gradient(176deg,#fbf3e2 0%,#f1e4cc 38%,#e6d1a2 70%,#c6a36b 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 10px 30px rgba(0,0,0,.45));
+  text-wrap:balance;
+}
+.title em{font-style:italic;font-weight:400;padding-right:.04em}
+
+.rule{
+  display:flex;align-items:center;gap:14px;margin:clamp(14px,2.4vh,24px) 0 clamp(8px,1.4vh,14px);
+  color:var(--gold);
+}
+.rule span{display:block;width:clamp(48px,11vw,130px);height:1px;background:linear-gradient(90deg,rgba(var(--gold-rgb),0),rgba(var(--gold-rgb),.95))}
+.rule span:last-child{transform:scaleX(-1)}
+.rule svg{width:18px;height:18px;flex:none;filter:drop-shadow(0 0 6px rgba(var(--gold-rgb),.6))}
+
+.subtitle{
+  margin:0;font-family:var(--f-text);font-style:italic;font-weight:500;
+  font-size:clamp(1.35rem,2.9vw,2.55rem);letter-spacing:.02em;line-height:1.15;
+  color:var(--champagne);text-shadow:0 2px 16px rgba(0,0,0,.7);
+}
+.tagline{
+  margin:clamp(10px,1.8vh,18px) 0 0;font-family:var(--f-text);font-weight:500;
+  font-size:clamp(1rem,.9vw + .7rem,1.3rem);letter-spacing:.08em;line-height:1.5;
+  color:rgba(var(--ivory-rgb),.88);text-shadow:0 1px 12px rgba(0,0,0,.8);text-wrap:balance;
+}
+
+/* ---------- Main button ---------- */
+.cta-wrap{margin-top:clamp(24px,4.6vh,48px);position:relative}
+.cta{
+  position:relative;display:inline-flex;align-items:center;gap:.95em;
+  min-height:58px;padding:1.05em 2.3em 1.05em 2.4em;
+  font-family:var(--f-caps);font-weight:600;font-size:clamp(.72rem,.55vw + .5rem,.92rem);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);
+  background:
+    linear-gradient(180deg,rgba(101,31,48,.74),rgba(56,16,26,.84));
+  border:1px solid rgba(var(--gold-rgb),.85);border-radius:2px;
+  box-shadow:
+    0 0 0 4px rgba(20,12,9,.35),
+    0 0 0 5px rgba(var(--gold-rgb),.38),
+    0 10px 40px rgba(0,0,0,.45),
+    0 0 26px rgba(var(--gold-rgb),.18);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  overflow:hidden;isolation:isolate;
+  transition:transform .6s var(--ease-cine),box-shadow .6s var(--ease-cine),color .4s,background .6s;
+  animation:breathe 4.2s ease-in-out infinite;
+  touch-action:manipulation;
+}
+.cta::before{ /* inner hairline frame */
+  content:"";position:absolute;inset:5px;border:1px solid rgba(var(--gold-rgb),.32);pointer-events:none;
+}
+.cta::after{ /* shimmer sweep */
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,240,210,0) 0%,rgba(255,240,210,.22) 50%,rgba(255,240,210,0) 100%);
+  transform:skewX(-18deg);animation:sheen 5.5s 3.2s ease-in-out infinite;
+}
+.cta__orn{width:14px;height:14px;flex:none;color:var(--gold);transition:transform .7s var(--ease-cine)}
+.cta__label{white-space:nowrap}
+.cta:focus-visible{
+  transform:translateY(-2px);color:#fff6e4;
+  background:linear-gradient(180deg,rgba(118,36,56,.82),rgba(64,18,30,.9));
+  box-shadow:
+    0 0 0 4px rgba(20,12,9,.35),
+    0 0 0 5px rgba(var(--gold-rgb),.6),
+    0 14px 46px rgba(0,0,0,.5),
+    0 0 44px rgba(var(--gold-rgb),.38);
+}
+.cta:focus-visible .cta__orn--l{transform:rotate(-90deg)}
+.cta:focus-visible .cta__orn--r{transform:rotate(90deg)}
+@media (hover:hover) and (pointer:fine){
+  .cta:hover{
+    transform:translateY(-2px);color:#fff6e4;
+    background:linear-gradient(180deg,rgba(118,36,56,.82),rgba(64,18,30,.9));
+    box-shadow:0 0 0 4px rgba(20,12,9,.35),0 0 0 5px rgba(var(--gold-rgb),.6),0 14px 46px rgba(0,0,0,.5),0 0 44px rgba(var(--gold-rgb),.38);
+  }
+  .cta:hover .cta__orn--l{transform:rotate(-90deg)}
+  .cta:hover .cta__orn--r{transform:rotate(90deg)}
+  .vinyl__btn:hover svg{transform:scale(1.12);color:#fff6e4}
+  .motion-toggle:hover{color:var(--champagne);border-color:rgba(var(--gold-rgb),.6)}
+  .env-btn:hover .env{transform:scale(1.015)}
+  .env-btn:hover .env__glow{opacity:.35;transform:translate(-50%,-50%) scale(.75)}
+  .key-btn:hover .key-img{transform:scale(1.05);filter:drop-shadow(0 0 18px rgba(var(--champ-rgb),.7)) drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+}
+.cta:active{transform:translateY(0) scale(.985);transition-duration:.15s}
+.cta.is-pressed{pointer-events:none}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 4px rgba(20,12,9,.35),0 0 0 5px rgba(var(--gold-rgb),.38),0 10px 40px rgba(0,0,0,.45),0 0 22px rgba(var(--gold-rgb),.14)}50%{box-shadow:0 0 0 4px rgba(20,12,9,.35),0 0 0 5px rgba(var(--gold-rgb),.5),0 10px 40px rgba(0,0,0,.45),0 0 36px rgba(var(--gold-rgb),.3)}}
+@keyframes sheen{0%{left:-60%}22%,100%{left:130%}}
+
+/* gold burst particles (spawned by JS) */
+.spark{
+  position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:30;
+  background:radial-gradient(circle,#fff7e3 0%,#e6d1a2 35%,rgba(198,163,107,0) 72%);
+  mix-blend-mode:screen;will-change:transform,opacity;
+}
+
+/* ---------- Footer line ---------- */
+.edition{
+  position:absolute;left:0;right:0;bottom:calc(var(--safe-b) + clamp(16px,3.2vh,34px));
+  margin:0;text-align:center;pointer-events:none;
+  font-family:var(--f-caps);font-size:clamp(.56rem,.45vw + .4rem,.74rem);
+  letter-spacing:.38em;padding-left:.38em;color:rgba(var(--champ-rgb),.82);
+  text-shadow:0 1px 10px rgba(0,0,0,.85);
+}
+
+/* ---------- Intro choreography (≤ 3s total) ---------- */
+.reveal{opacity:0}
+.is-intro .reveal{animation:rise 1s var(--ease-cine) forwards;animation-delay:var(--d,0s)}
+.is-intro .reveal--title{animation:titleIn 1.25s var(--ease-cine) forwards;animation-delay:var(--d,0s)}
+.is-ready .reveal{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes titleIn{from{opacity:0;transform:translateY(10px) scale(.985);letter-spacing:.04em}to{opacity:1;transform:none;letter-spacing:-.005em}}
+
+/* ==========================================================================
+   VINYL PLAYER (persists across screens)
+   ========================================================================== */
+.player{
+  position:absolute;z-index:40;transition:opacity .45s var(--ease-soft),transform .45s var(--ease-cine);
+  top:calc(var(--safe-t) + clamp(14px,2.4vw,26px));
+  right:calc(var(--safe-r) + clamp(14px,2.4vw,28px));
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.is-intro .player{opacity:0;animation:vinylIn 1s var(--ease-cine) 1.9s forwards}
+@keyframes vinylIn{from{opacity:0;transform:translateY(-8px) rotate(-25deg)}to{opacity:1;transform:none}}
+
+.vinyl{position:relative;width:var(--vinyl);height:var(--vinyl);border-radius:50%;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(var(--gold-rgb),.4))}
+.vinyl__disc{
+  width:100%;height:100%;display:block;border-radius:50%;user-select:none;-webkit-user-drag:none;
+  animation:spin 3.6s linear infinite;animation-play-state:paused;   /* stops in place */
+}
+.player.is-playing .vinyl__disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl__sheen{ /* stationary light reflection: makes the spin read as real */
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 210deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.12) 22deg,rgba(255,255,255,0) 50deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.08) 205deg,rgba(255,255,255,0) 232deg);
+  mix-blend-mode:screen;
+}
+.vinyl__btn{ /* whole disc is tappable; the icon sits on the burgundy label */
+  position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:var(--champagne);
+  background:radial-gradient(circle,rgba(101,31,48,.55) 0%,rgba(101,31,48,.25) 13%,rgba(101,31,48,0) 21%);
+}
+.vinyl__btn svg{width:20%;height:20%;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));transition:transform .35s var(--ease-cine),color .3s}
+.vinyl__btn .i-pause{display:none}
+.player.is-playing .vinyl__btn .i-play{display:none}
+.player.is-playing .vinyl__btn .i-pause{display:block}
+.player.is-unavailable .vinyl__btn{cursor:not-allowed;opacity:.55}
+/* Previous / Next: tiny Antique Gold chevrons on the lower part of the record.
+   Each has its own 44 × 44 px target (side by side, never overlapping) that sits
+   above the Play/Pause surface, so a tap on an arrow never toggles playback. */
+.vinyl__skip{
+  --chev:max(8px,calc(var(--vinyl) * .12));
+  --lap:min(36px,calc(var(--vinyl) * .3));          /* how far the target reaches up into the record — keeps the centre free */
+  position:absolute;z-index:3;top:calc(100% - var(--lap));width:44px;height:44px;border-radius:8px;
+  color:#C6A36B;transition:opacity .35s var(--ease-soft),color .25s;touch-action:manipulation;
+}
+.vinyl__skip--prev{left:calc(50% - 44px)}
+.vinyl__skip--next{left:50%}
+.vinyl__skip svg{
+  position:absolute;width:var(--chev);height:var(--chev);
+  top:calc(var(--lap) - var(--vinyl) * .14 - var(--chev) / 2);
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.9)) drop-shadow(0 0 3px rgba(var(--gold-rgb),.35));
+  transition:transform .25s var(--ease-cine);
+}
+.vinyl__skip--prev svg{right:calc(var(--vinyl) * .2 - var(--chev) / 2)}
+.vinyl__skip--next svg{left:calc(var(--vinyl) * .2 - var(--chev) / 2)}
+.vinyl__skip:active svg{transform:scale(.85)}
+.vinyl__skip:focus-visible{outline:none}
+.vinyl__skip:focus-visible svg{color:var(--champagne);filter:drop-shadow(0 0 4px rgba(var(--champ-rgb),.9))}
+.player.is-unavailable .vinyl__skip{display:none}
+.player{gap:16px}                                   /* room for the arrow targets above the volume pill */
+@media (hover:hover) and (pointer:fine){
+  .vinyl__skip{opacity:0}
+  .player:hover .vinyl__skip,.player:focus-within .vinyl__skip{opacity:1}
+  .vinyl__skip:hover{color:var(--champagne)}
+}
+.vinyl__ring{ /* soft halo while playing */
+  position:absolute;inset:-6px;border-radius:50%;pointer-events:none;opacity:0;
+  box-shadow:0 0 22px rgba(var(--gold-rgb),.35);transition:opacity .8s;
+}
+.player.is-playing .vinyl__ring{opacity:1}
+
+.vol{
+  display:flex;align-items:center;gap:8px;height:28px;padding:0 10px 0 8px;border-radius:14px;
+  background:rgba(20,14,11,.55);border:1px solid rgba(var(--gold-rgb),.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.vol__btn{position:relative;width:18px;height:18px;display:grid;place-items:center;color:var(--champagne);flex:none}
+.vol__btn::before{content:"";position:absolute;inset:-13px}          /* 44 × 44 touch target */
+.vol__btn svg{width:16px;height:16px}
+.vol__btn .i-muted{display:none}
+.vol.is-muted .vol__btn .i-sound{display:none}
+.vol.is-muted .vol__btn .i-muted{display:block}
+.vol__range{
+  -webkit-appearance:none;appearance:none;width:64px;height:18px;background:transparent;margin:0;cursor:pointer;
+  --p:60%;
+}
+.vol__range::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),rgba(var(--ivory-rgb),.22) var(--p))}
+.vol__range::-moz-range-track{height:2px;border-radius:2px;background:rgba(var(--ivory-rgb),.22)}
+.vol__range::-moz-range-progress{height:2px;background:var(--gold)}
+.vol__range::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4.5px;border-radius:50%;background:var(--champagne);border:1px solid #8a6c3e;box-shadow:0 0 6px rgba(var(--gold-rgb),.6)}
+.vol__range::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--champagne);border:1px solid #8a6c3e}
+.player.is-unavailable .vol{opacity:.4;pointer-events:none}
+
+.player__note{
+  max-width:150px;margin:0;font-family:var(--f-text);font-style:italic;font-size:.82rem;line-height:1.2;
+  color:rgba(var(--ivory-rgb),.85);text-align:center;text-shadow:0 1px 8px #000;
+  opacity:0;transform:translateY(-4px);transition:opacity .4s,transform .4s;pointer-events:none;
+}
+.player__note.is-shown{opacity:1;transform:none}
+body.is-tucked .player{opacity:0;transform:translateY(calc(-100% - 20px));pointer-events:none}
+body.is-tucked .motion-toggle{opacity:0;transform:translateY(calc(100% + 20px));pointer-events:none}
+
+/* ==========================================================================
+   AMBIENT-MOTION TOGGLE (bottom-left, discreet)
+   ========================================================================== */
+.motion-toggle{
+  position:absolute;z-index:10;
+  left:calc(var(--safe-l) + clamp(12px,2vw,24px));
+  bottom:calc(var(--safe-b) + clamp(10px,2.6vh,28px));
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  color:rgba(var(--champ-rgb),.75);background:rgba(20,14,11,.35);border:1px solid rgba(var(--gold-rgb),.28);
+  transition:color .3s,border-color .3s,background .3s,opacity .45s,transform .45s var(--ease-cine);
+}
+.motion-toggle::before{content:"";position:absolute;inset:-5px;border-radius:50%}   /* 46px target */
+.motion-toggle svg{width:15px;height:15px}
+.motion-toggle .i-resume{display:none}
+.is-calm .motion-toggle .i-pause{display:none}
+.is-calm .motion-toggle .i-resume{display:block}
+.is-intro .motion-toggle{opacity:0;animation:rise .8s var(--ease-cine) 2.2s forwards}
+
+/* calm mode: freeze ambient effects (video paused by JS) */
+.is-calm .bg__grain,.is-calm .cta,.is-calm .cta::after{animation:none}
+
+/* ==========================================================================
+   TEMPORARY "WELCOME" SCREEN — will be replaced by the personal invitation
+   ========================================================================== */
+.card{
+  position:relative;max-width:min(620px,100%);padding:clamp(34px,6vh,60px) clamp(26px,6vw,64px);
+  background:linear-gradient(180deg,rgba(20,45,35,.78),rgba(14,30,24,.86));
+  border:1px solid rgba(var(--gold-rgb),.7);
+  box-shadow:0 0 0 6px rgba(10,8,6,.35),0 0 0 7px rgba(var(--gold-rgb),.3),0 30px 80px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(var(--gold-rgb),.25);pointer-events:none}
+.card__title{
+  margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,5.2vw,3.4rem);line-height:1.08;
+  color:var(--ivory);text-wrap:balance;text-shadow:0 2px 20px rgba(0,0,0,.6);
+}
+.card__title em{font-style:italic;color:var(--champagne)}
+.back{
+  margin-top:clamp(22px,4vh,36px);display:inline-flex;align-items:center;gap:.7em;min-height:44px;padding:.6em 1.4em;
+  font-family:var(--f-caps);font-size:.72rem;letter-spacing:.22em;color:var(--champagne);
+  border:1px solid rgba(var(--gold-rgb),.55);transition:background .4s,color .4s,border-color .4s;
+}
+.back:hover,.back:focus-visible{background:rgba(var(--gold-rgb),.14);color:#fff6e4;border-color:var(--gold)}
+.back svg{width:14px;height:14px}
+
+/* ==========================================================================
+   CINEMATIC TRANSITION CURTAIN
+   ========================================================================== */
+.curtain{
+  position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%,rgba(230,209,162,.35) 0%,rgba(198,163,107,.12) 30%,rgba(5,4,3,0) 60%),
+    #070504;
+}
+.curtain.is-on{pointer-events:all}
+
+/* ==========================================================================
+   ROOM FIT — show the whole room on any screen shape, never stretched
+   · 16:10 … 2:1 screens  → full-bleed cover (original desktop composition)
+   · other landscape      → contain + blurred room fills the spare space
+   · portrait             → vertical composition: the room sits in a full-width
+                            16:9 "cinema frame" between the title and the button
+   ========================================================================== */
+.bg__fill{
+  position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;display:none;
+  filter:blur(26px) brightness(.48) saturate(1.15);transform:translateZ(0);
+}
+.room-frame{display:none}
+
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:29/20), (min-aspect-ratio:2/1){
+  .bg__fill{display:block}
+  .bg__poster,.bg__video{object-fit:contain;object-position:50% 50%}
+}
+
+@media (max-aspect-ratio:1/1){
+  .bg__fill{display:block}
+  .bg__poster,.bg__video{
+    inset:auto 0;top:var(--frame-top,calc(var(--safe-t) + 170px));
+    width:100%;height:calc(100vw * 9 / 16);object-fit:cover;object-position:50% 50%;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+            mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  }
+  .bg__grade{
+    background:
+      linear-gradient(180deg,rgba(8,6,5,.25) 0%,rgba(8,6,5,0) 28%,rgba(8,6,5,0) 72%,rgba(8,6,5,.35) 100%);
+  }
+  .screen[data-screen="welcome"]{
+    justify-content:flex-start;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding-top:calc(var(--safe-t) + var(--vinyl) + clamp(26px,4vh,48px));
+    padding-bottom:calc(var(--safe-b) + 16px);
+  }
+  .screen[data-screen="welcome"] .hero{margin:auto 0;width:100%;max-width:none}
+  .room-frame{
+    display:block;flex:none;width:100vw;aspect-ratio:16/9;
+    margin:clamp(14px,2.6vh,34px) calc(50% - 50vw) clamp(12px,2.2vh,30px);
+  }
+  .title{font-size:clamp(1.7rem,9vw,4.8rem);white-space:nowrap}
+  .player{flex-direction:row-reverse;align-items:center;gap:20px}
+  .player__note{position:absolute;top:100%;right:0;margin-top:6px}
+  .rule{margin:0 0 clamp(4px,1vh,10px)}
+  .tagline{max-width:22em}
+  .edition{position:static;margin-top:clamp(18px,3.4vh,40px);padding-inline:52px;letter-spacing:.26em}
+}
+@media (max-aspect-ratio:1/1) and (min-width:600px){
+  .subtitle{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+  .tagline{font-size:clamp(1.05rem,2vw,1.3rem)}
+  .cta{font-size:.86rem}
+}
+@media (max-aspect-ratio:1/1) and (max-width:360px){
+  .edition{letter-spacing:.16em;padding-left:48px;padding-right:48px;font-size:.54rem}
+}
+@media (max-aspect-ratio:1/1) and (max-height:640px){
+  .screen[data-screen="welcome"]{padding-top:calc(var(--safe-t) + var(--vinyl) + 24px)}
+  .eyebrow{margin-bottom:6px}
+  .rule{display:none}
+  .room-frame{margin-top:12px;margin-bottom:10px}
+  .tagline{margin-top:6px;font-size:.98rem}
+  .cta-wrap{margin-top:14px}
+  .cta{min-height:50px}
+  .edition{margin-top:14px}
+}
+
+/* ==========================================================================
+   SCENE SCREENS (own background + vertical scroll when needed)
+   ========================================================================== */
+body:not([data-screen="welcome"]) .fx-canvas{z-index:5}   /* gold motes float above velvet */
+
+.screen--scene{display:block;padding:0}
+.scene-bg{position:absolute;inset:0;overflow:hidden;background:#0d2219}
+.scene-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.scene-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 48%,rgba(6,16,12,.18) 0%,rgba(6,16,12,0) 70%),
+    radial-gradient(ellipse 130% 100% at 50% 50%,rgba(0,0,0,0) 55%,rgba(4,10,8,.55) 100%);
+}
+.scene-scroll{
+  position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(var(--gold-rgb),.45) transparent;
+}
+.scene-inner{
+  position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--safe-t) + clamp(76px,11vh,110px)) calc(var(--safe-r) + 20px) calc(var(--safe-b) + clamp(64px,9vh,96px)) calc(var(--safe-l) + 20px);
+  text-align:center;overflow-x:hidden;overflow-x:clip;
+}
+
+   ========================================================================== */
+/* Portrait screens: frame the room on the snowy windows + lit tree (no distortion: object-fit cover) */
+@media (orientation:portrait){
+  :root{--bg-pos:68% 50%}
+}
+@media (orientation:portrait) and (max-aspect-ratio:3/5){
+  :root{--bg-pos:70% 50%}
+}
+@media (max-width:640px){
+  :root{--vinyl:56px}
+  .player{flex-direction:row-reverse;align-items:center;gap:20px}
+  .player__note{position:absolute;top:100%;right:0;margin-top:6px}
+  .vol{height:30px;padding:0 8px;gap:0;transition:gap .3s,padding .3s}
+  .vol__range{width:0;opacity:0;transition:width .35s var(--ease-cine),opacity .3s}
+  .vol.is-open{gap:10px;padding:0 12px 0 10px}
+  .vol.is-open .vol__range{width:84px;opacity:1}
+  .vol:not(.is-open) .vol__range{display:none}
+  .scene-inner{padding-left:calc(var(--safe-l) + 16px);padding-right:calc(var(--safe-r) + 16px);
+               padding-top:calc(var(--safe-t) + 104px)}
+  .letter::before{inset:9px}.letter::after{inset:13px}
+  .letter__corner--tl{top:17px;left:17px}.letter__corner--tr{top:17px;right:17px}
+  .letter__corner--bl{bottom:17px;left:17px}.letter__corner--br{bottom:17px;right:17px}
+  .letter__body{font-size:clamp(1.06rem,4.4vw,1.15rem)}      /* ≈ 17–18 px */
+  .letter__lead,.letter__wishes{font-size:1.06rem}
+  .inv-sub{font-size:1.06rem}
+  .motion-toggle{left:calc(var(--safe-l) + 12px)}
+}
+@media (max-width:360px){
+  .scene-inner{padding-left:calc(var(--safe-l) + 12px);padding-right:calc(var(--safe-r) + 12px)}
+  .letter{padding-left:22px;padding-right:22px}
+  .letter__corner{width:24px;height:24px}
+  .title{font-size:min(9vw,2.3rem)}
+}
+@media (max-width:640px) and (max-height:600px) and (orientation:portrait){
+  .scene-inner{padding-top:calc(var(--safe-t) + 92px)}
+}
+@media (max-width:640px){
+  .eyebrow{letter-spacing:.24em;padding-left:.24em;font-size:.64rem}
+  .tagline{letter-spacing:.04em}
+  .cta{letter-spacing:.14em;padding:1em 1.4em;gap:.7em}
+  .vol{height:24px;padding:0 7px}
+  .vol__range{width:46px}
+}
+@media (max-width:420px){
+  .eyebrow::before,.eyebrow::after{display:none}
+}
+@media (max-width:380px){
+  .cta{font-size:.66rem;letter-spacing:.1em;padding:1em 1.1em}
+  .cta__orn{width:11px;height:11px}
+}
+/* short landscape phones */
+@media (max-height:500px) and (orientation:landscape){
+  :root{--vinyl:60px}
+  .screen{padding-top:calc(var(--safe-t) + 18px);padding-bottom:calc(var(--safe-b) + 40px)}
+  .eyebrow{margin-bottom:8px}
+  .title{font-size:clamp(2rem,7.2vh + 2vw,3.6rem)}
+  .rule{margin:8px 0 4px}
+  .rule svg{width:14px;height:14px}
+  .subtitle{font-size:clamp(1.05rem,4.6vh,1.5rem)}
+  .tagline{margin-top:6px}
+  .cta-wrap{margin-top:14px}
+  .cta{min-height:46px;padding:.75em 1.8em}
+  .edition{bottom:calc(var(--safe-b) + 10px)}
+  .vol{display:none} /* not enough room; volume stays at last value */
+  .scene-inner{padding-top:calc(var(--safe-t) + 24px);padding-bottom:calc(var(--safe-b) + 56px)}
+  .inv-title{font-size:clamp(1.6rem,7vh,2.4rem)}
+  .env{--w:clamp(220px,calc((var(--app-h) - 210px) * 1.4),360px)}
+  .env-btn{margin-top:12px;gap:10px}
+}
+/* 2K / 4K monitors: scale the whole type system proportionally */
+@media (min-width:2200px){
+  html{font-size:calc(100vw / 1440 * 14.4)}
+  :root{--vinyl:150px}
+}
+@media (min-width:1800px){
+  :root{--vinyl:118px}
+  .hero{max-width:min(75rem,100%)}
+  .env{--w:clamp(240px, min(84vw, calc((var(--app-h) - 23.75rem) * 1.4)), 41.25rem)}
+  .letter{width:min(41.25rem,100%)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .bg__grain,.cta,.cta::after{animation:none!important}
+  .is-intro .reveal,.is-intro .reveal--title,.is-intro .player,.is-intro .motion-toggle{animation-duration:.01s!important;animation-delay:0s!important}
+  .is-intro .bg__dark{animation-duration:.4s!important}
+  .player.is-playing .vinyl__disc{animation-duration:12s} /* very slow, still communicates "playing" */
+  .env-float,.env__halo,.key-float,.key-halo,.key-motes i,.env-hint,.scroll-cue svg{animation:none!important}
+  .player,.motion-toggle{transition:none}
+  .cell__door,.cell__light,.cell__item{transition-duration:.01s!important;transition-delay:0s!important}
+  .cell[data-today="true"]{animation:none}
+  .vibe-card,.vibe-card.is-entering,.d1-env .env-float{animation:none!important}
+  .parcel__reveal.is-in{animation:none!important}
+  .letter [data-line]{transition-delay:0s!important;transition-duration:.3s!important}
+}
+
+/* =========================================================================
+   ACCESS · PRIVACY · ANSWER SHARING (backend UI)
+   ========================================================================= */
+.acc-card{position:relative;width:min(480px,100%);margin:0 auto;padding:clamp(26px,6vw,40px) clamp(20px,5.5vw,40px) clamp(24px,5vw,34px);text-align:center;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(230,209,162,.08),transparent 60%),linear-gradient(180deg,#173327,#142D23 45%,#0f241b);
+  border:1px solid rgba(198,163,107,.45);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(230,209,162,.08);
+  animation:accIn .9s var(--ease-cine) both}
+.acc-frame{position:absolute;inset:9px;border:1px solid rgba(198,163,107,.22);border-radius:3px;pointer-events:none}
+@keyframes accIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.acc-seal{display:block;width:clamp(76px,20vw,92px);height:auto;margin:0 auto 14px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));animation:accSeal 1.1s .15s var(--ease-cine) both}
+@keyframes accSeal{from{opacity:0;transform:scale(.7) rotate(-14deg)}to{opacity:1;transform:none}}
+.acc-eyebrow{color:#C6A36B}
+.acc-title{margin:.3em 0 0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.85rem,6.4vw,2.5rem);line-height:1.1;color:#E6D1A2}
+.acc-title em{font-style:italic;color:#C6A36B}
+.acc-sub{margin:.6em auto 0;max-width:30ch;font-family:var(--f-text);font-style:italic;font-size:clamp(1.08rem,3.2vw,1.2rem);color:#cfc5ad}
+.acc-form{margin-top:24px;text-align:left}
+.acc-label{display:block;margin-bottom:8px;font-family:var(--f-caps);font-weight:600;font-size:.7rem;letter-spacing:.16em;color:#C6A36B;text-align:center}
+.acc-field{position:relative}
+.acc-input{width:100%;min-height:52px;padding:0 74px 0 16px;border-radius:4px;border:1px solid rgba(198,163,107,.55);background:#0D2119;color:#F1E4CC;
+  font-family:var(--f-text);font-size:1.12rem;letter-spacing:.06em;transition:border-color .25s,box-shadow .25s}
+.acc-input:focus{outline:none;border-color:#E6D1A2;box-shadow:0 0 0 3px rgba(230,209,162,.18)}
+.acc-show{position:absolute;right:4px;top:4px;bottom:4px;min-width:60px;padding:0 10px;border-radius:3px;font-family:var(--f-caps);font-size:.64rem;letter-spacing:.14em;color:#C6A36B}
+.acc-show:focus-visible{outline:2px solid #E6D1A2;outline-offset:1px}
+.acc-msg{margin:12px 0 0;padding:10px 12px;border-radius:4px;font-family:var(--f-text);font-size:1rem;line-height:1.45;color:#F1E4CC;background:rgba(101,31,48,.55);border:1px solid rgba(198,163,107,.35);text-align:center}
+.acc-msg[hidden]{display:none}
+.acc-submit{display:flex;width:100%;margin-top:18px}
+.acc-or{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:#A39E8C;font-family:var(--f-text);font-style:italic}
+.acc-or span{flex:1;height:1px;background:rgba(198,163,107,.3)}
+.acc-guest{min-height:46px}
+.acc-note{margin:10px auto 0;max-width:34ch;font-family:var(--f-text);font-size:.98rem;line-height:1.45;color:#A39E8C}
+.acc-checking{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.acc-checking[hidden],#accFormWrap[hidden]{display:none}
+.acc-checking__t{margin:0;font-family:var(--f-text);font-style:italic;font-size:1.14rem;color:#E6D1A2}
+.acc-spinner{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(198,163,107,.25);border-top-color:#E6D1A2;animation:accSpin 1s linear infinite}
+@keyframes accSpin{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+.screen[data-screen="access"] .scene-bg img{object-fit:contain}
+.dc-copyright{position:relative;color:var(--champagne);font-size:.8rem;text-align:center;margin:10px 0 0;letter-spacing:.03em}
+.acc-submit{justify-content:center}.acc-submit .cta__label{white-space:normal}
+.acc-submit:disabled{opacity:.65}
+#accCode{font-family:system-ui,sans-serif;font-size:16px}
+@media(max-width:640px){.vol__range{display:block!important;width:48px!important;opacity:1!important}.player{gap:8px}.edition{letter-spacing:.13em;padding-inline:18px}.motion-toggle{bottom:8px}}
+</style></head>
+<body class="is-intro" data-screen="welcome">
+<div class="stage" id="stage">
+
+  <!-- ===== Persistent background ===== -->
+  <div class="bg" id="bg" aria-hidden="true">
+    <img class="bg__fill" src="christmas-desktop.jpeg" alt="" decoding="async">
+    <img class="bg__poster" src="christmas-desktop.jpeg" alt="" decoding="async" fetchpriority="high">
+    <video class="bg__video" id="bgVideo"
+           autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback
+           preload="auto" poster="christmas-desktop.jpeg" tabindex="-1">
+      <source src="christmas-loop.mp4" type="video/mp4">
+    </video>
+    <div class="bg__grade"></div>
+    <div class="bg__grain"></div>
+    <div class="bg__dark"></div>
+  </div>
+
+  <canvas class="fx-canvas" id="fx" aria-hidden="true"></canvas>
+
+  <!-- ===== Screens ===== -->
+  <main class="screens" id="screens">
+
+    <section class="screen is-active" data-screen="welcome" aria-labelledby="mainTitle">
+      <div class="hero">
+        <p class="eyebrow reveal" style="--d:.45s">KAVIA LANGUAGE SCHOOL PRESENTS</p>
+
+        <h1 class="title reveal reveal--title" id="mainTitle" style="--d:.8s">The December <em>Club</em></h1>
+
+        <!-- Portrait screens: the whole room is shown in this cinematic frame (no cropping) -->
+        <div class="room-frame" id="roomFrame" aria-hidden="true"></div>
+
+        <div class="rule reveal" style="--d:1.2s" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+          <span></span>
+        </div>
+
+        <p class="subtitle reveal" style="--d:1.3s">Christmas at the Manor</p>
+        <p class="tagline reveal" style="--d:1.55s"><span data-day-count>14</span> days. <span data-day-count>14</span> surprises. Endless holiday magic.</p>
+
+        <div class="cta-wrap reveal" style="--d:1.85s">
+          <button class="cta" id="ctaBegin" type="button">
+            <svg class="cta__orn cta__orn--l" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 12 8 19 10 12 12 10 19 8 12 1 10 8 8Z" fill="currentColor"/></svg>
+            <span class="cta__label">Let the Christmas Magic Begin!</span>
+            <svg class="cta__orn cta__orn--r" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 12 8 19 10 12 12 10 19 8 12 1 10 8 8Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="edition reveal" style="--d:2.1s">CHRISTMAS &amp; NEW YEAR EDITION · 2026 · &copy; Kavia Language School</p>
+    </section>
+
+    <!-- ===== SCREEN 2 · THE SECRET INVITATION ===== -->
+    <!-- ===== SCREEN 1b · YOUR SECRET INVITATION (sign-in) ===== -->
+    <section class="screen screen--scene" data-screen="access" aria-labelledby="accTitle" hidden>
+      <div class="scene-bg" aria-hidden="true"><img src="invitation-background.jpg" alt="" decoding="async"></div>
+      <div class="scene-scroll"><div class="scene-inner">
+        <div class="acc-card">
+          <span class="acc-frame" aria-hidden="true"></span>
+          <svg class="acc-seal" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><radialGradient id="accWax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8a2a40"/><stop offset=".6" stop-color="#651F30"/><stop offset="1" stop-color="#3d1019"/></radialGradient></defs>
+              <path fill="url(#accWax)" d="M60 4c7 0 9 5 15 6s11-3 16 1 3 10 7 15 10 6 11 12-4 9-3 15 6 10 4 16-8 7-11 12-2 11-8 14-10-1-16 1-10 7-16 7-9-5-15-6-11 3-16-1-3-10-7-15-10-6-11-12 4-9 3-15-6-10-4-16 8-7 11-12 2-11 8-14 10 1 16-1 9-7 15-7z"/>
+              <circle cx="60" cy="60" r="38" fill="none" stroke="#C6A36B" stroke-width="1.4" opacity=".9"/>
+              <circle cx="60" cy="60" r="33" fill="none" stroke="#C6A36B" stroke-width=".6" opacity=".6"/>
+              <text x="60" y="70" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="27" fill="#E6D1A2" letter-spacing="1">DC</text>
+            </svg>
+          <p class="eyebrow acc-eyebrow">KAVIA LANGUAGE SCHOOL</p>
+          <h2 class="acc-title" id="accTitle" tabindex="-1">Your Secret <em>Invitation</em></h2>
+          <p class="acc-sub">Every Christmas adventure begins with a secret.</p>
+
+          <div class="acc-checking" id="accChecking" hidden aria-live="polite">
+            <span class="acc-spinner" aria-hidden="true"></span>
+            <p class="acc-checking__t" id="accCheckingTitle" tabindex="-1">Checking your personal invitation…</p>
+            
+          </div>
+
+          <div id="accFormWrap">
+            <form class="acc-form" id="accForm" novalidate autocomplete="off">
+              <label class="acc-label" for="accCode">Enter your personal access code</label>
+              <div class="acc-field">
+                <input class="acc-input" id="accCode" name="access-code" type="password" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" required aria-describedby="accMsg">
+                <button class="acc-show" id="accShow" type="button" aria-pressed="false" aria-controls="accCode">Show</button>
+              </div>
+              <p class="acc-msg" id="accMsg" role="alert" hidden></p>
+              <button class="cta acc-submit" id="accSubmit" type="submit">
+                <svg class="cta__orn cta__orn--l" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 12 8 19 10 12 12 10 19 8 12 1 10 8 8Z" fill="currentColor"/></svg>
+                <span class="cta__label">Unlock the Magic</span>
+                <svg class="cta__orn cta__orn--r" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 12 8 19 10 12 12 10 19 8 12 1 10 8 8Z" fill="currentColor"/></svg>
+              </button>
+            </form>
+<p class="acc-note">For invited members only.</p><p class="dc-copyright">© 2026 Kavia Language School — original content. All rights reserved. Unauthorized copying or distribution is prohibited.</p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+</main>
+  <div class="player" id="player" role="group" aria-label="Christmas music player">
+    <div class="vinyl">
+      <img class="vinyl__disc" src="vinyl.png" alt="" draggable="false" width="400" height="400">
+      <span class="vinyl__sheen" aria-hidden="true"></span>
+      <span class="vinyl__ring" aria-hidden="true"></span>
+      <button class="vinyl__btn" id="playBtn" type="button" aria-label="Play Christmas music" aria-pressed="false">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="vinyl__skip vinyl__skip--prev" id="prevTrack" type="button" aria-label="Previous track">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>
+      </button>
+      <button class="vinyl__skip vinyl__skip--next" id="nextTrack" type="button" aria-label="Next track">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg>
+      </button>
+    </div>
+    <div class="vol" id="vol">
+      <button class="vol__btn" id="muteBtn" type="button" aria-label="Mute music" aria-pressed="false">
+        <svg class="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        <svg class="i-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+      </button>
+      <input class="vol__range" id="volRange" type="range" min="0" max="100" step="1" value="60" aria-label="Music volume">
+    </div>
+    <p class="player__note" id="playerNote" role="status" aria-live="polite"></p>
+  </div>
+
+  <button class="motion-toggle" id="motionToggle" type="button" aria-label="Pause background animations" aria-pressed="false">
+    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z" fill="currentColor"/></svg>
+    <svg class="i-resume" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5z" fill="currentColor"/></svg>
+  </button></div><script src="/gate.js" defer></script></body></html>

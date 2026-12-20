@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#142D23">
 <meta name="description" content="The December Club · Christmas at the Manor — a Christmas advent experience by KAVIA LANGUAGE SCHOOL.">
 <title>The December Club · Christmas at the Manor</title>
+<meta name="copyright" content="© 2026 Kavia Language School — original content. All rights reserved.">
 
 <link rel="preload" as="image" href="christmas-desktop.jpeg">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin-400-normal.woff2" crossorigin>
@@ -6174,7 +6175,7 @@ body.dc-help-open .dc-help-btn{opacity:0;pointer-events:none}
         </div>
       </div>
 
-      <p class="edition reveal" style="--d:2.1s">CHRISTMAS &amp; NEW YEAR EDITION · 2026</p>
+      <p class="edition reveal" style="--d:2.1s">CHRISTMAS &amp; NEW YEAR EDITION · 2026 · &copy; Kavia Language School</p>
     </section>
 
     <!-- ===== SCREEN 2 · THE SECRET INVITATION ===== -->
@@ -6215,9 +6216,7 @@ body.dc-help-open .dc-help-btn{opacity:0;pointer-events:none}
                 <svg class="cta__orn cta__orn--r" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 12 8 19 10 12 12 10 19 8 12 1 10 8 8Z" fill="currentColor"/></svg>
               </button>
             </form>
-            <div class="acc-or" aria-hidden="true"><span></span><i>or</i><span></span></div>
-            <button class="btn-quiet btn-quiet--dark acc-guest" type="button" id="accGuest">Explore as a Guest</button>
-            <p class="acc-note">Guest mode keeps everything on this device — nothing is sent to your teacher.</p>
+            <p class="acc-note">For invited members only. Ask your teacher for your personal invitation.</p>
           </div>
         </div>
       </div></div>
@@ -6798,7 +6797,7 @@ body.dc-help-open .dc-help-btn{opacity:0;pointer-events:none}
         <p class="dc-state" id="dcState" aria-live="polite"></p>
         <div class="dc-modal__actions">
           <button class="dc-btn dc-btn--gold" type="button" id="dcPrivDone">I Understand &amp; Continue</button>
-          <button class="dc-btn dc-btn--quiet" type="button" id="dcGuest">Explore as a Guest</button>
+          <button class="dc-btn dc-btn--quiet" type="button" id="dcDecline">Decline &amp; Sign Out</button>
           <button class="dc-btn dc-btn--quiet" type="button" id="dcSignOut" hidden>Sign Out</button>
         </div>
       </div>
@@ -6961,8 +6960,8 @@ const CONFIG = {
   studentName: "",
   /* ▼ TEACHER TEST MODE — off by default. Turn on here, or open the link with ?teacher=1 */
   teacherMode: false,          // ⚠ ON for testing (all doors). Set to false before giving the calendar to students.
-  // "Explore as a Guest" button (local only: nothing is sent). A convenience switch in the page — NOT server-side protection.
-  guestModeEnabled: true,
+  // Student access only; no guest entry.
+  guestModeEnabled: false,
   // ---- Backend: Google Apps Script Web App. Only this public URL is in the page — never put tokens,
   //      Telegram keys, chat IDs or Sheets credentials here; they live on the server only.
   API_URL: "https://script.google.com/macros/s/AKfycbxs_dQC_O5PebsyeK9j4cLFokCXheEB18bWWjj9RImW2xez9sAhNw8OH4BsDqSA4K2NCw/exec",
@@ -6972,7 +6971,7 @@ const CONFIG = {
   // only when the way data is handled changes materially — every student then sees the notice again.
   NOTICE_VERSION: "2026-12-v2",        /* v34.1: the server (Backend v1.2) names the version it needs; v1.1 servers → 2026-12-v1 */
   NOTICE_LEGACY: "2026-12-v1",
-  VERSION: "v34.2",                     /* shown only in a student's technical report */
+  VERSION: "v34.3-secure",                     /* shown only in a student's technical report */
   /* ▼ CALENDAR DATES — door 01 opens on START_DATE; the number of doors is calculated
        automatically (END_DATE included). Dates are never shown to students. */
   START_DATE: "2026-12-19",
@@ -7534,7 +7533,12 @@ const Router = (() => {
     (el.animate && !mqReduce.matches) ? el.animate(frames, { fill: "forwards", ...opts }).finished : Promise.resolve();
 
   async function go(name){
-    if (busy || name === current || !screens.has(name)) return;
+    if (busy || !screens.has(name)) return;
+    if (name !== "welcome" && name !== "access") {
+      if (!Backend.signedIn) name = "access";
+      else if (Backend.noticeNeeded) return;
+    }
+    if (name === current) return;
     if (!CONFIG.teacherMode && typeof DAYS !== "undefined") {          // v34.2: future doors stay closed (the server checks too)
       const d = DAYS.find(x => x.screen === name);
       if (d && !Season.isUnlocked(d.id) && !Progress.isCompleted(d.id)) { Bus.emit("locked", d.id); return; }
@@ -8692,7 +8696,7 @@ const FRIENDLY = {
   unsupported: "Something went wrong on our side. Please try again later.",
   server:   "Something went wrong on our side. Please try again later.",
   "bad-response": "Something went wrong on our side. Please try again later.",
-  config:   "Online features are not set up yet. You can still explore as a guest."
+  config:   "Online access is not set up yet. Please contact your teacher."
 };
 const friendly = e => (e && e.kind in FRIENDLY) ? FRIENDLY[e.kind] : FRIENDLY.server;
 
@@ -8881,7 +8885,6 @@ const Backend = (() => {
     Student.resetToGuest(); Progress.use("guest");
     Bus.emit("account", nextMode); emit();
   }
-  const guest = () => reset("guest");
   const signOut = () => reset(null);
 
   /* ---------- Your Learning Journey ---------- */
@@ -9080,7 +9083,7 @@ const Backend = (() => {
   }
 
   return {
-    login, guest, signOut, acceptNotice, retry, answerOf, sendAnswer, status, dayState, waiting,
+    login, signOut, acceptNotice, retry, answerOf, sendAnswer, status, dayState, waiting,
     flush: () => flush(S),
     get mode(){ return mode; },
     get token(){ return S ? S.token : null; },
@@ -9209,10 +9212,10 @@ const AccessUI = (() => {
   /* where the welcome button leads */
   function enter(){
     if (Backend.noticeNeeded) return askNotice(() => Router.go("invitation"));
-    if (Backend.mode) return Router.go("invitation");
+    if (Backend.signedIn) return Router.go("invitation");
     Router.go("access");
   }
-  function signIn(){ if (Backend.mode === "guest") Backend.signOut(); Router.go("access"); }
+  function signIn(){ Router.go("access"); }
 
   async function tryLogin(code, fromLink){
     setMsg(""); btn.disabled = true; setChecking(true);
@@ -9237,8 +9240,6 @@ const AccessUI = (() => {
     const show = input.type === "password"; input.type = show ? "text" : "password";
     showBtn.setAttribute("aria-pressed", String(show)); showBtn.textContent = show ? "Hide" : "Show"; input.focus();
   });
-  $("#accGuest").addEventListener("click", () => { Backend.guest(); Router.go("invitation"); });
-  if (CONFIG.guestModeEnabled === false) $("#accGuest").hidden = true;
   $("#accCancelCheck").addEventListener("click", () => { setChecking(false); });
 
   /* "Your Learning Journey": a one-time notice (first sign-in / new NOTICE_VERSION) and the account view */
@@ -9253,7 +9254,7 @@ const AccessUI = (() => {
     const signed = Backend.signedIn, isNotice = view === "notice";
     $("#dcKicker").textContent = isNotice ? "YOUR PRIVACY" : "YOUR ACCOUNT";
     if (!acking) $("#dcPrivDone").innerHTML = isNotice ? "I Understand &amp; Continue" : "Done";
-    $("#dcGuest").hidden = !isNotice;
+    $("#dcDecline").hidden = !isNotice;
     $("#dcSignOut").hidden = isNotice || !signed;
     const st = Backend.status(), w = Backend.waiting();
     const showRetry = !isNotice && signed && (st === "waiting" || st === "error" || (st === "local" && Backend.noticeState === "error"));
@@ -9273,25 +9274,28 @@ const AccessUI = (() => {
   let acking = false;
   async function confirmNotice(){
     if (acking) return;                                            // double taps: one request
-    acking = true; const b = $("#dcPrivDone"), g = $("#dcGuest");
+    acking = true; const b = $("#dcPrivDone"), g = $("#dcDecline");
     b.disabled = true; g.disabled = true; b.textContent = "Saving…"; $("#dcState").textContent = "";
     try {
       await Backend.acceptNotice();                                // resolves only after the SERVER stored the acknowledgement
       acking = false; b.disabled = false; g.disabled = false; closeModal();
     } catch (err) {
       acking = false; b.disabled = false; g.disabled = false; b.innerHTML = "Try Again";
-      if (err.kind !== "cancelled") $("#dcState").textContent = "We couldn't save your confirmation. " + (friendly(err) || "") + " You can try again or explore as a guest.";
+      if (err.kind !== "cancelled") $("#dcState").textContent = "We couldn't save your confirmation. " + (friendly(err) || "") + " You can try again or sign out.";
     }
   }
   $("#dcPrivDone").addEventListener("click", () => { if (view === "notice") confirmNotice(); else closeModal(); });
-  $("#dcGuest").addEventListener("click", () => {                      // decline: local guest mode, nothing is sent
-    hideModal(); afterConsent = null; Backend.guest(); Router.go("invitation");
-  });
+  function signOutHosted(){
+    Backend.signOut();
+    const f = document.createElement("form"); f.method = "POST"; f.action = "/__dc/logout";
+    document.body.appendChild(f); f.submit();
+  }
+  $("#dcDecline").addEventListener("click", signOutHosted);
   $("#dcEarlierBtn").addEventListener("click", async e => {
     const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
     await Backend.retry(); b.disabled = false; paintModal();
   });
-  $("#dcSignOut").addEventListener("click", () => { hideModal(); afterConsent = null; Backend.signOut(); Router.go("access"); });
+  $("#dcSignOut").addEventListener("click", signOutHosted);
   modal.addEventListener("keydown", e => {
 
     if (e.key === "Tab") {                                       // keep focus inside the dialog
@@ -9314,19 +9318,21 @@ const AccessUI = (() => {
         k === "waiting" ? `Signed in · ${w} waiting to sync` : "Signed in · saved on this device";
       b.textContent = "My Account";
     }
-    else { st.textContent = "Guest mode · nothing is sent"; b.textContent = "Sign In"; }
+    else { st.textContent = "Sign in with your personal invitation"; b.textContent = "Sign In"; }
   }
   $("#dcAccBtn").addEventListener("click", () => { if (Backend.signedIn) openModal("account"); else signIn(); });
   Bus.on("account", paintChip); Bus.on("progress", paintChip); paintChip();
 
-  /* any screen reached without choosing (e.g. teacher shortcuts) is local guest mode — never a bypass: nothing is sent */
-  Bus.on("screen:enter", name => { if (!Backend.mode && name !== "welcome" && name !== "access") Backend.guest(); });
 
   Router.register("access", { onBeforeEnter: () => { setMsg(heldMsg, heldMsg ? "error" : ""); heldMsg = ""; }, focus: () => checking.hidden ? $("#accTitle") : $("#accCheckingTitle") });
 
   /* personal link: sign in right away (the welcome screen keeps playing meanwhile) */
   const linkCode = BootAccess.take();
-  if (linkCode) tryLogin(linkCode, true);
+  if (linkCode) {
+    const autoEnter = location.hash.includes("dc_enter=1");
+    if (autoEnter) history.replaceState(history.state, "", location.pathname + location.search);
+    tryLogin(linkCode, true).then(() => { if (autoEnter && Backend.signedIn) setTimeout(enter, 900); });
+  }
   else {                                                               // v34.2: same tab, reloaded → sign in again quietly
     const kept = Session.take();
     if (kept) Backend.login(kept).catch(err => { if (err.kind === "invalid" || err.kind === "inactive") Session.drop(); });

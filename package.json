@@ -1,0 +1,1 @@
+{"name":"december-club","version":"34.3.0","private":true,"type":"module","scripts":{"build":"node build.mjs","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
