@@ -9,6 +9,14 @@
 <meta name="theme-color" content="#142D23">
 <meta name="description" content="The December Club · Christmas at the Manor — a Christmas advent experience by KAVIA LANGUAGE SCHOOL.">
 <title>The December Club · Christmas at the Manor</title>
+<script>
+  // The protected gate has already accepted the personal code. Do not replay the welcome.
+  if (/(?:^#|&)access=[^&]+/.test(location.hash) && /(?:^#|&)dc_enter=1(?:&|$)/.test(location.hash))
+    document.documentElement.classList.add("dc-handoff");
+</script>
+<style>
+  html.dc-handoff section[data-screen="welcome"],html.dc-handoff .bg{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+</style>
 <meta name="copyright" content="© 2026 Kavia Language School — original content. All rights reserved.">
 
 <link rel="preload" as="image" href="christmas-desktop.jpeg">
@@ -6222,6 +6230,22 @@ body.dc-help-open .dc-help-btn{opacity:0;pointer-events:none}
       </div></div>
     </section>
 
+    <script>
+      // Paint the existing checking screen before the rest of the large calendar loads.
+      if (document.documentElement.classList.contains("dc-handoff")) {
+        const w=document.querySelector('section[data-screen="welcome"]'), a=document.querySelector('section[data-screen="access"]');
+        w.hidden=true; w.classList.remove("is-active");
+        a.hidden=false; a.classList.add("is-active", "is-checking");
+        document.getElementById("accChecking").hidden=false;
+        document.getElementById("accFormWrap").hidden=true;
+        document.getElementById("accSubmit").disabled=true;
+        document.body.dataset.screen="access";
+        document.body.classList.remove("is-intro");
+        document.body.classList.add("is-ready");
+        document.documentElement.classList.remove("dc-handoff");
+      }
+    </script>
+
     <section class="screen screen--scene" data-screen="invitation" aria-labelledby="invTitle" hidden>
       <div class="scene-bg" aria-hidden="true"><img src="invitation-background.jpg" alt="" decoding="async"></div>
       <div class="scene-scroll" id="invScroll">
@@ -7527,7 +7551,11 @@ const goldDust = (n = 34) => {
 const Router = (() => {
   const curtain = $("#curtain");
   const screens = new Map($$("[data-screen]").map(el => [el.dataset.screen, { el, hooks: {} }]));
-  let current = "welcome", busy = false;
+  let current = body.dataset.screen === "access" ? "access" : "welcome", busy = false;
+  if (current === "access") {
+    Background.setActive(false);
+    Ambient.setMode("gold");
+  }
 
   const anim = (el, frames, opts) =>
     (el.animate && !mqReduce.matches) ? el.animate(frames, { fill: "forwards", ...opts }).finished : Promise.resolve();
@@ -9329,9 +9357,16 @@ const AccessUI = (() => {
   /* personal link: sign in right away (the welcome screen keeps playing meanwhile) */
   const linkCode = BootAccess.take();
   if (linkCode) {
-    const autoEnter = location.hash.includes("dc_enter=1");
-    if (autoEnter) history.replaceState(history.state, "", location.pathname + location.search);
-    tryLogin(linkCode, true).then(() => { if (autoEnter && Backend.signedIn) setTimeout(enter, 900); });
+    const autoEnter = /(?:^#|&)dc_enter=1(?:&|$)/.test(location.hash);
+    if (autoEnter) {
+      const url = new URL(location.href);
+      url.searchParams.delete("enter");
+      url.hash = "";
+      history.replaceState(history.state, "", url.pathname + url.search);
+    }
+    // During the gate handoff the access screen is already active, so tryLogin
+    // opens the invitation automatically (or shows the required privacy notice).
+    tryLogin(linkCode, true);
   }
   else {                                                               // v34.2: same tab, reloaded → sign in again quietly
     const kept = Session.take();
